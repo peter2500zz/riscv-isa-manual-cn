@@ -141,7 +141,7 @@ RVWMO内存模型的定义部分依赖于句法依赖的概念，后者定义如
 % In general, a register $r$ other than {\tt x0} is a {\em destination register} for an instruction $i$ if any of the following hold:
 \begin{itemize}
   \item 在i的操作码中，rd被设置为r  % In the opcode of $i$, {\em rd} is set to $r$
-  \item $i$是一个CSR指令，且在$i$的操作码中，{\em csr}被设置为$r$（除非$i$是CSRRS或CSRRC，并且{\em rs1}被设置为{\em x0}；或者$i$是CSRRI或CSRRCI，并且uimm[4:0]被设置为0）  % $i$ is a CSR instruction, and in the opcode of $i$, {\em csr} is set to $r$, unless $i$ is CSRRS or CSRRC and {\em rs1} is set to {\tt x0} or $i$ is CSRRSI or CSRRCI and uimm[4:0] is set to zero.
+  \item $i$是一个CSR指令，且在$i$的操作码中，{\em csr}被设置为$r$（除非$i$是CSRRS或CSRRC，并且{\em rs1}被设置为{\em x0}；或者$i$是CSRRSI或CSRRCI，并且uimm[4:0]被设置为0）  % $i$ is a CSR instruction, and in the opcode of $i$, {\em csr} is set to $r$, unless $i$ is CSRRS or CSRRC and {\em rs1} is set to {\tt x0} or $i$ is CSRRSI or CSRRCI and uimm[4:0] is set to zero.
   \item $r$是一个CSR，并且对于$i$，$r$是一个隐式的目的寄存器，正如~\ref{sec:source-dest-regs}节中定义的那样  % $r$ is a CSR and an implicit destination register for $i$, as defined in Section~\ref{sec:source-dest-regs}
   \item 对于$i$，$r$是一个作为另一个目的寄存器的别名的CSR  % $r$ is a CSR that aliases with another destination register for $i$
 \end{itemize}

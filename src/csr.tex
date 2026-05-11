@@ -109,7 +109,7 @@ CSRRC（原子性读和清除CSR位）指令读取CSR的值，把该值零扩展
 
 CSRRWI、CSRRSI和CSRRCI变体分别与CSRRW、CSRRS和CSRRC相似，
 除了它们使用一个XLEN位的值来更新CSR，这个值通过零扩展编码在{\em rs1}中的一个5位的无符号立即数（uimm[4:0]）域得到，
-而不是来自一个整数寄存器。对于CSRRI和CSRRCI，如果uimm[4:0]域是零，那么这些指令将不会写CSR，
+而不是来自一个整数寄存器。对于CSRRSI和CSRRCI，如果uimm[4:0]域是零，那么这些指令将不会写CSR，
 并且应当既不引起任何只可能在写CSR时发生的副作用，也不在访问只读CSR时产生非法的指令异常。
 对于CSRRWI，如果{\em rd}={\tt x0}，那么指令不应当读CSR，也不应当跟引起任何可能在读CSR时发生的副作用。
 不论{\em rd}和{\em rs1}域如何，CSRRSI和CSRRCI都将总是读CSR，和引起任何读的副作用。

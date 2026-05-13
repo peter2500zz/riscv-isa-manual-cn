@@ -983,7 +983,7 @@ C.ADDI16SP & nzimm[9] & 2 & nzimm[4$\vert$6$\vert$8:7$\vert$5] & C1 \\
 \end{center}
 
 C.ADDI把非零的符号扩展的6位立即数加到寄存器{\em rd}中的值，然后把结果写到{\em rd}。
-C.ADDI扩展到{\tt addi rd, rd, nzimm}。C.ADDI只有当{\tt addi rd, rd, nzimm}$\neq${\tt x0}且{\em nzimm}$\neq$0时有效。
+C.ADDI扩展到{\tt addi rd, rd, nzimm}。C.ADDI只有当{\em rd}$\neq${\tt x0}且{\em nzimm}$\neq$0时有效。
 {\em rd}={\tt x0}的代码点编码了C.NOP指令；余下的{\em nzimm}=0的代码点编码了HINT。
 % C.ADDI adds the non-zero sign-extended 6-bit immediate to the value in
 % register {\em rd} then writes the result to {\em rd}.  C.ADDI expands

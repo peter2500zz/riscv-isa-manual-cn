@@ -1210,7 +1210,7 @@ C.ADD & dest$\neq$0 & src$\neq$0 & C2 \\
 % These instructions use the CR format.
 
 C.MV把寄存器{\em rs2}中的值复制到寄存器{\em rd}中。C.MV扩展到{\tt add rd, x0, rs2}。
-C.MV只在rs2＝x0时有效；$\textit{rs2}{=}\texttt{x0}$的代码点对应于C.JR指令。
+C.MV只在$\textit{rs2}{\neq}\texttt{x0}$时有效；$\textit{rs2}{=}\texttt{x0}$的代码点对应于C.JR指令。
 $\textit{rs2}{\neq}\texttt{x0}$和$\textit{rd}{=}\texttt{x0}$的代码点是HINT。
 % C.MV copies the value in register {\em rs2} into register {\em rd}.  C.MV
 % expands into {\tt add rd, x0, rs2}.
@@ -1229,8 +1229,8 @@ C.MV扩展到与典型的MV伪指令（其使用ADDI）不同的指令。
 \end{commentary}
 
 C.ADD把寄存器{\em rd}和{\em rs2}中的值相加，并把结果写到寄存器{\em rd}。
-C.ADD扩展到{\tt add rd, rd, rs2}。C.ADD只在$\textit{rs2}{\neq}\texttt{x0}$时有效；r$\textit{rs2}{=}\texttt{x0}$的代码点对应于C.JALR和C.EBREAK指令。
-$\textit{rs2}{\neq}\texttt{x0}$0和$\textit{rd}{=}\texttt{x0}$的代码点是HINT。
+C.ADD扩展到{\tt add rd, rd, rs2}。C.ADD只在$\textit{rs2}{\neq}\texttt{x0}$时有效；$\textit{rs2}{=}\texttt{x0}$的代码点对应于C.JALR和C.EBREAK指令。
+$\textit{rs2}{\neq}\texttt{x0}$和$\textit{rd}{=}\texttt{x0}$的代码点是HINT。
 % C.ADD adds the values in registers {\em rd} and {\em rs2} and writes the
 % result to register {\em rd}.  C.ADD expands into {\tt add rd, rd, rs2}.
 % C.ADD is only valid when $\textit{rs2}{\neq}\texttt{x0}$; the code points

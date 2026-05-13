@@ -545,7 +545,7 @@ C.FSDSP& offset[5:3$\vert$8:6] & src & C2 \\
 这些指令使用CSS格式。
 % These instructions use the CSS format.
 
-C.SWSP把一个32位的值存储到寄存器{\em rs2}中。它通过将{\em 零}扩展的偏移量扩大4倍，加到栈指针{\tt x2}上，
+C.SWSP把寄存器{\em rs2}中的一个32位的值存储到内存。它通过将{\em 零}扩展的偏移量扩大4倍，加到栈指针{\tt x2}上，
 来计算出有效地址。它扩展到{\tt sw rs2, offset(x2)}。
 % C.SWSP stores a 32-bit value in register {\em rs2} to memory.  It computes
 % an effective address by adding the {\em zero}-extended offset, scaled by 4, to
